@@ -16,6 +16,8 @@
 </p>
 <p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
 
+[Official product page](https://stanleyll0yd.github.io/en/apps/copyfix/)
+
 Copy a paragraph from a PDF, paste it into an email, and suddenly every line ends in the middle of a sentence. Sometimes words are split by hyphens. Sometimes the spacing has a life of its own. Fixing it by hand is easy enough, but doing it over and over gets old.
 
 CopyFix takes care of that small, surprisingly persistent annoyance. It's a tiny Windows utility that tidies up text already on your clipboard, so you can get back to what you were actually doing.
