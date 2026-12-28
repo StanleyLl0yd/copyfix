@@ -47,6 +47,7 @@ int main() {
         {"soft-hyphen", L"до\u00adкумент", Profile::Gentle, L"до\u00adкумент"},
         {"zwj", L"👩‍💻  Работает", Profile::Gentle, L"👩‍💻 Работает"},
         {"bom", L"\ufeffТекст", Profile::Gentle, L"Текст"},
+        {"bom-spaces", L"\ufeff   Текст", Profile::Gentle, L"Текст"},
         {"private", L"000.000.000.000  127.0.0.1", Profile::Gentle, L"000.000.000.000  127.0.0.1", true},
     };
     int failed = 0;
