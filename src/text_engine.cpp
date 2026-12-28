@@ -153,8 +153,10 @@ std::wstring NormalizePlainLine(const std::wstring& line, std::size_t& count) {
     if (line.empty()) return line;
     std::wstring out;
     out.reserve(line.size());
+    // Initial BOM is common after pasted UTF-8/UTF-16 conversion.
     std::size_t start = 0;
-    while (start < line.size() && IsAsciiSpace(line[start])) { ++start; ++count; }
+    while (start < line.size() &&
+           (IsAsciiSpace(line[start]) || line[start] == L'\uFEFF')) { ++start; ++count; }
     auto end = line.size();
     while (end > start && IsAsciiSpace(line[end - 1])) { --end; ++count; }
     for (std::size_t i = start; i < end; ++i) {
@@ -162,8 +164,6 @@ std::wstring NormalizePlainLine(const std::wstring& line, std::size_t& count) {
             ++count;
             continue;
         }
-        // Initial BOM is common after pasted UTF-8/UTF-16 conversion.
-        if (out.empty() && line[i] == L'\uFEFF') { ++count; continue; }
         out += line[i];
     }
     return out;
